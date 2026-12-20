@@ -1,0 +1,23 @@
+# Laboratorio de un solo comando:  docker compose up --build --abort-on-container-exit
+# No usa ninguna cuenta real: AWS se emula con moto. Los reportes quedan en ./cloudguard-out
+services:
+  moto:
+    image: motoserver/moto:5.2.7
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/moto-api/')"]
+      interval: 3s
+      retries: 20
+
+  lab:
+    build: .
+    entrypoint: ["sh", "/srv/lab.sh"]
+    environment:
+      AWS_ACCESS_KEY_ID: laboratorio
+      AWS_SECRET_ACCESS_KEY: laboratorio
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ENDPOINT_URL: http://moto:5000
+    volumes:
+      - ./cloudguard-out:/out
+    depends_on:
+      moto:
+        condition: service_healthy

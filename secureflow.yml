@@ -1,0 +1,6 @@
+# Política de SecureFlow para este repositorio (ecosistema Acme Andina).
+version: 1
+# demo/terraform/insecure tiene fallas PUESTAS A PROPÓSITO para el laboratorio y las pruebas.
+ignore_paths:
+  - "demo/terraform/insecure/**"
+max_exception_days: 90
