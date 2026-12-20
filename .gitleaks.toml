@@ -1,0 +1,8 @@
+# Reglas por defecto de Gitleaks + excepción SOLO para la demo con fallas puestas a propósito
+# (demo/terraform/insecure/main.tf tiene una contraseña ficticia de laboratorio).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Terraform inseguro de demostración"
+paths = ['''demo/terraform/insecure/''']

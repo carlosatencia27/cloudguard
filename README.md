@@ -103,6 +103,7 @@ corregir cada uno.
 | Validación cruzada con otra herramienta | `demo/terraform/secure` también pasa SecureFlow (Trivy + Semgrep) sin bloqueos. En `insecure`, Trivy confirma las mismas fallas |
 | Laboratorio de punta a punta | `docker compose up` (también en CI) |
 | Pruebas automáticas | 21 |
+| Escaneo de seguridad del propio repo en CI | Gitleaks, Semgrep y Trivy (`scripts/security-scan.sh`); la demo insegura es la única carpeta excluida (`.gitleaks.toml`) |
 
 ## Arquitectura
 
