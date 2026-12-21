@@ -20,7 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: mkdir -m 777 cloudguard-out  # en Linux, si Docker crea la carpeta, queda de root y el contenedor no puede escribir
       - run: docker compose up --build --abort-on-container-exit --exit-code-from lab
+      - name: Los 4 reportes quedaron en la carpeta del equipo
+        run: for r in terraform-insecure terraform-secure aws-before aws-after; do test -s cloudguard-out/$r/report.json; done
   terraform-gate:
     # La propia Action, usada como la usaría otro repo: el Terraform corregido debe pasar
     runs-on: ubuntu-latest

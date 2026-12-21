@@ -32,7 +32,7 @@ El laboratorio hace, en un emulador de AWS:
 5. Aplica las correcciones
 6. `aws`: **0 hallazgos, pasa**
 
-Los reportes quedan en `cloudguard-out/`.
+Los reportes quedan en `cloudguard-out/`. En Linux, crea antes la carpeta con `mkdir -m 777 cloudguard-out`: si la crea Docker, queda de root y el contenedor (que no corre como root) no puede escribir; los controles igual se ejecutan y te avisa.
 
 ## Controles
 
