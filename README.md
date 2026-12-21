@@ -1,5 +1,7 @@
 # CloudGuard
 
+[![CI](https://github.com/carlosatencia27/cloudguard/actions/workflows/ci.yml/badge.svg)](https://github.com/carlosatencia27/cloudguard/actions/workflows/ci.yml)
+
 **Seguridad de AWS antes y después de desplegar.** Revisa archivos Terraform en cada Pull Request y revisa la cuenta de
 AWS ya desplegada. Detecta buckets públicos, puertos abiertos al mundo, permisos de administrador, discos y bases de
 datos sin cifrar, y entrega el **fragmento de Terraform que lo corrige**.
