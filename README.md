@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/carlosatencia27/cloudguard/actions/workflows/ci.yml/badge.svg)](https://github.com/carlosatencia27/cloudguard/actions/workflows/ci.yml)
 
+> **In English:** an AWS security checker that reviews Terraform before deployment and the live account afterwards. It finds public buckets, open ports, admin permissions and unencrypted storage, and returns the Terraform snippet that fixes each one. Tested against an emulated AWS account (moto), not a real one.
+
 **Seguridad de AWS antes y después de desplegar.** Revisa archivos Terraform en cada Pull Request y revisa la cuenta de
 AWS ya desplegada. Detecta buckets públicos, puertos abiertos al mundo, permisos de administrador, discos y bases de
 datos sin cifrar, y entrega el **fragmento de Terraform que lo corrige**.
